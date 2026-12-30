@@ -17,3 +17,19 @@ test('JavaScript hyphenates Portable Text as the JVM does', () => {
   const json = fs.readFileSync(path.join(__dirname, 'portable-text.json'), 'utf8');
   assert.equal(globalThis.showcase.portableText('de', json), read('portable-text-jvm.txt'));
 });
+
+test('the demo hyphenates, with exceptions or without', () => {
+  const { hyphenate } = globalThis.hyphen;
+  assert.equal(hyphenate('de', 'Silbentrennung', '', '|'), 'Sil|ben|tren|nung');
+  assert.equal(hyphenate('de', 'Silbentrennung Calpano', ' Silben-trennung, calpano ', '|'), 'Silben|trennung Calpano');
+});
+
+test('the demo page has all languages and all notices', () => {
+  const page = fs.readFileSync(path.join(target, 'demo/index.html'), 'utf8');
+  for (const [, tag] of page.matchAll(/<option value="([^"]+)"/g)) {
+    assert.ok(globalThis.hyphen.hyphenate(tag, 'international', '', '|').includes('|'), tag);
+  }
+  for (const [, link] of page.matchAll(/(?:href|src)="([^":]+)"/g)) {
+    assert.ok(fs.existsSync(path.join(target, 'demo', link)), link);
+  }
+});

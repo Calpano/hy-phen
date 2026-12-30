@@ -1,0 +1,92 @@
+name: demo page
+
+# Builds the demo of hy-phen-j2cl, with all tests, and publishes it at https://calpano.github.io/hy-phen/, on each push to
+# main. It shows the state of main, not of the last release.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Maven retries a download that Central refuses with 429 or 503, after a longer wait than by default.
+env:
+  MAVEN_OPTS: >-
+    -Daether.connector.http.retryHandler.count=3
+    -Daether.connector.http.retryHandler.interval=15000
+    -Daether.connector.http.retryHandler.intervalMax=60000
+    -Daether.connector.http.retryHandler.serviceUnavailable=429,503
+
+permissions:
+  contents: read
+  packages: read
+  pages: write
+  id-token: write
+
+# One at a time; a running one is not stopped halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          overwrite-settings: false
+
+      # Both repositories of the profile github-packages in pom.xml, and distributionManagement's "github", log in
+      # with GITHUB_TOKEN. setup-java writes only one server, so this writes the settings itself.
+      - name: Write the Maven settings
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'XML'
+          <settings>
+            <servers>
+              <server>
+                <id>github</id>
+                <username>${env.GITHUB_ACTOR}</username>
+                <password>${env.GITHUB_TOKEN}</password>
+              </server>
+              <server>
+                <id>github-portable-text-java</id>
+                <username>${env.GITHUB_ACTOR}</username>
+                <password>${env.GITHUB_TOKEN}</password>
+              </server>
+            </servers>
+          </settings>
+          XML
+
+      # For the comparison of J2CL's output with the JVM's.
+      - name: Set up Node 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # portable-text-java is only in GitHub Packages as a release. As to the tracking files, see release.yml.
+      - name: Build and test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sed -i -E 's:(<portable-text.version>[^<]*)-SNAPSHOT<:\1<:' pom.xml
+          mvn -B -Pgithub-packages verify
+          find ~/.m2/repository/com/calpano/portabletext -name _remote.repositories -delete
+          mvn -B -Pjs,github-packages verify
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: hy-phen-j2cl/target/demo
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5

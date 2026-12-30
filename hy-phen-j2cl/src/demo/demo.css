@@ -1,0 +1,205 @@
+/* Colors, type and controls as on the demo page of font-engine */
+:root {
+	color-scheme: light dark;
+	--bg: light-dark(#ffffff, #111317);
+	--surface: light-dark(#f6f7f9, #1a1d23);
+	--text: light-dark(#1b1f24, #e8eaee);
+	--muted: light-dark(#5c6470, #9aa3ae);
+	--border: light-dark(#e2e5ea, #2b3038);
+	--field: light-dark(#858d99, #6c7582);
+	--brand: light-dark(#003399, #8fb0ff);
+	--sky: light-dark(#f4f7fd, #16203a);
+	--mark: light-dark(#c01760, #f472b6);
+	--gold: #ffcc00;
+	accent-color: var(--brand);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	line-height: 1.5;
+}
+
+a {
+	color: var(--brand);
+}
+
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+input[type='text'],
+select,
+textarea {
+	background: var(--bg);
+	border: 1px solid var(--field);
+	border-radius: 8px;
+	padding: 0.45rem 0.7rem;
+}
+
+input[type='text'],
+textarea {
+	display: block;
+	width: 100%;
+}
+
+textarea {
+	field-sizing: content;
+	min-block-size: 5lh;
+	max-block-size: 14lh;
+	resize: vertical;
+}
+
+::placeholder {
+	color: var(--muted);
+	opacity: 1;
+}
+
+:focus-visible {
+	outline: 2px solid var(--brand);
+	outline-offset: 2px;
+}
+
+.wrap {
+	max-width: 1040px;
+	margin: 0 auto;
+	padding: 0 16px;
+}
+
+.hero {
+	background: linear-gradient(var(--sky), var(--bg));
+	padding: 2.5rem 0 1rem;
+}
+
+.wordmark {
+	margin: 0;
+	font-weight: 700;
+	font-size: 1.1rem;
+	color: var(--brand);
+}
+
+.wordmark::after {
+	content: '';
+	display: inline-block;
+	width: 0.45em;
+	height: 0.45em;
+	margin-left: 0.15em;
+	border-radius: 50%;
+	background: var(--gold);
+}
+
+h1 {
+	margin: 0.3rem 0 0.5rem;
+	font-size: clamp(2rem, 5vw, 3.2rem);
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+.lead {
+	max-width: 46rem;
+	color: var(--muted);
+	font-size: 1.1rem;
+}
+
+.button {
+	display: inline-block;
+	padding: 0.45rem 1rem;
+	border-radius: 999px;
+	border: 1px solid var(--field);
+	background: var(--bg);
+	color: var(--text);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.5rem;
+}
+
+.controls label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+output {
+	min-width: 4rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--muted);
+}
+
+.field {
+	display: block;
+	margin: 1.25rem 0 0.35rem;
+	font-weight: 600;
+}
+
+.columns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem 3rem;
+	margin-top: 2rem;
+}
+
+.columns section {
+	min-width: 0;
+	max-width: 100%;
+}
+
+h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1rem;
+}
+
+.lines {
+	margin-left: 0.4rem;
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.column {
+	box-sizing: content-box;
+	width: var(--column, 220px);
+	max-width: calc(100% - 2rem - 2px);
+	padding: 1rem;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--surface);
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 1.0625rem;
+	line-height: 1.5;
+	white-space: pre-line;
+	overflow-x: auto;
+	/* only at the soft hyphens of hy-phen */
+	-webkit-hyphens: manual;
+	hyphens: manual;
+}
+
+.justify .column {
+	text-align: justify;
+}
+
+.break {
+	color: var(--mark);
+	font-weight: 700;
+}
+
+footer.wrap {
+	margin-top: 3rem;
+	padding-bottom: 2rem;
+	font-size: 0.875rem;
+	color: var(--muted);
+}

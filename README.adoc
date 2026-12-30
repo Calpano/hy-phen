@@ -6,6 +6,8 @@
 Says where words may be broken at the end of a line, by the patterns of TeX.
 Plain Java that also compiles to JavaScript, with https://github.com/google/j2cl[J2CL].
 
+https://calpano.github.io/hy-phen/[Try the demo] in your browser.
+
 .Languages
 * German, in the spelling since 1996
 * English, American and British
@@ -159,7 +161,11 @@ tools/gen-patterns.py --download    # the same, with the newest patterns
 .Modules
 `hy-phen`:: The library. The classes of the languages are generated, do not edit them.
 `hy-phen-portable-text`:: For Portable Text.
-`hy-phen-j2cl`:: Only a check that JavaScript gives the same as the JVM. It is not published.
+`hy-phen-j2cl`:: Checks that JavaScript gives the same as the JVM, and builds the demo page. It is not published as a package.
+
+.Demo page
+The page is in link:hy-phen-j2cl/src/demo[], and built into `hy-phen-j2cl/target/demo` with the profile `js`.
+`.github/workflows/pages.yml` publishes it on each push to `main`, so it can be ahead of the last release.
 
 .Releases
 A tag `vX.Y.Z` makes `.github/workflows/release.yml` test everything, publish both modules to GitHub Packages, and make a GitHub release.

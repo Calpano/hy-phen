@@ -2,6 +2,11 @@
 
 All notable changes to hy-phen.
 
+== Unreleased
+
+=== Added
+* A demo page, at https://calpano.github.io/hy-phen/[].
+
 == 0.1.0 (2026-12-30)
 
 === Added
