@@ -2,7 +2,7 @@
 
 All notable changes to hy-phen.
 
-== Unreleased
+== 0.1.0 (2026-12-30)
 
 === Added
 * `Hyphenator` says where words may be broken, or puts soft hyphens into text, with exceptions of your own.
