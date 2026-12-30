@@ -28,8 +28,45 @@ Plain Java that also compiles to JavaScript, with https://github.com/google/j2cl
 |===
 
 Both have the `groupId` `com.calpano.hyphen`, and need Java 21 or later.
-There is no release yet: build them with `mvn install`, and use the version `0.1.0-SNAPSHOT`.
-For `hy-phen-portable-text`, run `mvn install` in portable-text-java before.
+
+[[install]]
+== Install
+
+The releases are in https://github.com/Calpano/hy-phen/packages[GitHub Packages].
+It asks for a login even to read public packages: a personal access token (classic) with the scope `read:packages`, in `~/.m2/settings.xml` as the server `github`:
+
+[source,xml]
+----
+<server>
+  <id>github</id>
+  <username>YOUR-GITHUB-NAME</username>
+  <password>YOUR-TOKEN</password>
+</server>
+----
+
+Then add the repository and the module to your project:
+
+[source,xml]
+----
+<repositories>
+  <repository>
+    <id>github</id>
+    <url>https://maven.pkg.github.com/Calpano/hy-phen</url>
+  </repository>
+</repositories>
+
+<dependency>
+  <groupId>com.calpano.hyphen</groupId>
+  <artifactId>hy-phen</artifactId>
+  <version>0.1.0</version>
+</dependency>
+----
+
+`hy-phen-portable-text` also needs the repository `https://maven.pkg.github.com/Calpano/portable-text-java`, with a server of its own `id` in the settings.
+
+.Without a login
+Build it yourself with `mvn install`, and use the version `0.1.0-SNAPSHOT`, without the repository.
+Before that, do the same in https://github.com/Calpano/portable-text-java[portable-text-java].
 
 [[use]]
 == Use
@@ -123,6 +160,10 @@ tools/gen-patterns.py --download    # the same, with the newest patterns
 `hy-phen`:: The library. The classes of the languages are generated, do not edit them.
 `hy-phen-portable-text`:: For Portable Text.
 `hy-phen-j2cl`:: Only a check that JavaScript gives the same as the JVM. It is not published.
+
+.Releases
+A tag `vX.Y.Z` makes `.github/workflows/release.yml` test everything, publish both modules to GitHub Packages, and make a GitHub release.
+The poms keep their `-SNAPSHOT` version.
 
 .How it is tested
 `PatternsTest` compares each language with TeX's file, read and applied in the simplest way, on every pattern and on random words made of them.
