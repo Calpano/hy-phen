@@ -1,0 +1,145 @@
+= hy-phen
+:toc:
+:toclevels: 1
+:icons: font
+
+Says where words may be broken at the end of a line, by the patterns of TeX.
+Plain Java that also compiles to JavaScript, with https://github.com/google/j2cl[J2CL].
+
+.Languages
+* German, in the spelling since 1996
+* English, American and British
+* Dutch, French, Italian, Portuguese, Spanish
+
+[[modules]]
+== Which Module Do I Need?
+
+[cols="2,3,2"]
+|===
+|I want to ... |Module |Depends on
+
+|hyphenate words or text
+|`hy-phen`
+|nothing
+
+|hyphenate https://github.com/Calpano/portable-text-java[Portable Text]
+|`hy-phen-portable-text`
+|hy-phen, portable-text-java
+|===
+
+Both have the `groupId` `com.calpano.hyphen`, and need Java 21 or later.
+There is no release yet: build them with `mvn install`, and use the version `0.1.0-SNAPSHOT`.
+For `hy-phen-portable-text`, run `mvn install` in portable-text-java before.
+
+[[use]]
+== Use
+
+[source,java]
+----
+import com.calpano.hyphen.*;
+
+Hyphenator german = German.hyphenator();
+
+german.points("Silbentrennung");            // 3, 6, 10: Sil-ben-tren-nung
+german.hyphenate("Die Silbentrennung.");    // the text with soft hyphens, U+00AD
+german.hyphenate("Silbentrennung", "&shy;"); // or with something else
+german.textPoints("Die Silbentrennung.");   // only where, for a layout of your own
+
+Languages.hyphenator("en-GB");              // by tag, null if there is none
+
+german.withExceptions("Ur-instinkt", "Calpano") // your own words
+      .withMinimum(3, 3);                       // letters before the first and after the last hyphen
+----
+
+.What `hyphenate` and `textPoints` leave as it is
+* Words that have soft hyphens already. So doing it twice changes nothing.
+* Web and mail addresses, names of files, and identifiers with digits or underscores.
+
+Letters with accents have to be single characters, Unicode's form NFC.
+Text from file names of macOS is often not in that form.
+
+=== Portable Text
+
+[source,java]
+----
+import com.calpano.hyphen.portabletext.HyphenateBlocks;
+
+List<Node> out = HyphenateBlocks.apply(nodes, German.hyphenator());
+
+// by block: headings stay as they are
+HyphenateBlocks.apply(nodes, block -> "h1".equals(block.style()) ? null : German.hyphenator());
+----
+
+It sees a word as a whole, also where only a part of it is bold, and finds blocks in tables and other objects.
+Source code stays as it is.
+
+=== JavaScript
+
+Name the classes of the languages you need, such as `German`.
+`Languages` refers to all of them, so using it puts all into the script.
+
+[[how]]
+== How It Works
+
+.As in TeX
+. The patterns are pieces of words with numbers, such as `.ab3a`. They were learned from a list of hyphenated words, by the program patgen. The words themselves are not needed any more.
+. A pattern applies wherever its letters occur in a word. Between two letters the highest number counts: an odd one allows a break, an even one forbids it.
+. Exceptions, which are few, win over patterns.
+
+So it also hyphenates words that nobody has listed, such as German compounds.
+It can be wrong, and it does not know what a word means.
+
+.How the patterns are stored
+TeX makes a trie of them, merges its equal subtrees, and packs it into an array of four bytes per letter.
+hy-phen merges subtrees too, but writes the result as ASCII strings, in which frequent things are short.
+It reads these strings as they are: nothing is unpacked, so there is nothing to load and no second copy in memory.
+`Patterns` describes the format.
+
+.Sizes in bytes
+[cols="2,>1,>1,>1"]
+|===
+| |Patterns |As text |In hy-phen, also in memory
+
+|German |36,709 |271,797 |148,541
+|American English |4,938 |31,686 |25,065
+|===
+
+The other languages have 1 to 49 kB.
+A script with only German has 190 kB, or 117 kB with gzip; one with all languages and Portable Text 396 kB, or 231 kB.
+A German word takes about 1 µs, on the JVM and in Node.js, on a Mac of 2026.
+
+[[develop]]
+== Working on This Repository
+
+[source,sh]
+----
+mvn install                         # build and test
+mvn -Pjs verify                     # also compile with J2CL, and compare with the JVM; needs Node.js
+tools/gen-patterns.py               # make the classes of the languages again
+tools/gen-patterns.py --download    # the same, with the newest patterns
+----
+
+.Modules
+`hy-phen`:: The library. The classes of the languages are generated, do not edit them.
+`hy-phen-portable-text`:: For Portable Text.
+`hy-phen-j2cl`:: Only a check that JavaScript gives the same as the JVM. It is not published.
+
+.How it is tested
+`PatternsTest` compares each language with TeX's file, read and applied in the simplest way, on every pattern and on random words made of them.
+
+.To add a language
+. Look at the licence in its file in https://github.com/hyphenation/tex-hyphen[tex-hyphen]: each has its own, and some are not as free as those here.
+. Add it to `LANGUAGES` in `tools/gen-patterns.py`, to `Languages`, to the tests, to `CREDITS.txt` and to `licenses`.
+. An alphabet can have up to 46 letters.
+
+.Good to know
+J2CL's `Character.isLetter` knows only A to Z.
+`J2clSubsetTest` fails if it is used.
+
+[[licence]]
+== Licence
+
+link:LICENSE[MIT].
+The patterns have licences of their own, all permissive: MIT, BSD for Portuguese, and a short one for American English.
+Whoever passes on hy-phen has to pass on their notices, also with a script made of it.
+They are in link:CREDITS.txt[] and link:licenses[], and in the jars under `META-INF`.

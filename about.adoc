@@ -1,0 +1,13 @@
+= hy-phen
+
+[source,ddot.it]
+----
+hy-phen ..has type.. project
+..is in group.. no-area-java-to-javascript-compilation
+..goal.. Hyphenate text in plain Java that also compiles to JavaScript
+..status.. active
+..nature.. community
+..area.. typography
+..area.. Java to JavaScript compilation
+..main content.. code
+----

@@ -1,0 +1,54 @@
+CREDITS
+
+hy-phen is copyright (c) 2026 Max Völkel, MIT License, see LICENSE.
+
+It contains the work of the projects below. Thank you!
+Their notices are in the folder "licenses", and in the jars under META-INF.
+Whoever passes on hy-phen, also compiled to JavaScript, has to pass on the
+notices of the languages that are in it.
+
+
+PART OF THE LIBRARY
+
+Hyphenation patterns of TeX - https://github.com/hyphenation/tex-hyphen
+    Converted by tools/gen-patterns.py. Each file has authors and a license of
+    its own:
+
+    German           hyph-de-1996  MIT
+        Copyright (c) 2013-2024 Stephan Hennig, Werner Lemberg, Günter Milde,
+        Sander van Geloven, Georg Pfeiffer, Gisbert W. Selke, Tobias Wendorf,
+        Keno Wehr
+    AmericanEnglish  hyph-en-us    permissive, own text
+        Copyright (C) 1990, 2004, 2005 Gerard D.C. Kuiken
+    BritishEnglish   hyph-en-gb    MIT
+        Copyright (C) 1992, 1996, 2005, 2016 Dominik Wujastyk, Graham Toal
+    French           hyph-fr       MIT
+        Copyright (C) 1994-2002 Daniel Flipo, Bernard Gaulle,
+        2016 Arthur Reutenauer
+    Spanish          hyph-es       MIT
+        Copyright (C) 1993, 1997 Javier Bezos, 2001-2019 Javier Bezos, CervanTeX
+    Italian          hyph-it       MIT, or LPPL 1.3 or later
+        Copyright (C) 2008-2011 Claudio Beccari
+    Dutch            hyph-nl       MIT
+        Copyright (C) 1996 Piet Tutelaers
+    Portuguese       hyph-pt       BSD 3-Clause
+        Copyright (C) 1987, 1994, 1996, 2015 Pedro J. de Rezende,
+        1996, 2015 J. Joao Dias Almeida, 2024 Leonardo Araujo, Aline Benevides
+
+The files themselves are in hy-phen/src/test/resources/patterns, unchanged.
+
+
+METHOD
+
+Franklin Mark Liang, Word Hy-phen-a-tion by Com-put-er, Stanford 1983
+
+
+USED BY hy-phen-portable-text, NOT CONTAINED IN IT
+
+portable-text-java - https://github.com/Calpano/portable-text-java
+    Copyright (c) 2026 Max Völkel. License: MIT
+
+
+TOOLS TO BUILD AND TEST, NOT CONTAINED
+
+JUnit (EPL-2.0), Truth (Apache-2.0), J2CL and Closure Compiler (Apache-2.0)

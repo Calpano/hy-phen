@@ -1,0 +1,4 @@
+[{"_type":"block","style":"normal","markDefs":[],"children":[
+  {"_type":"span","text":"Silben","marks":["strong"]},{"_type":"span","text":"trennung mit "},
+  {"_type":"span","text":"Silbentrennung","marks":["code"]}]},
+ {"_type":"table","rows":[{"cells":[[{"_type":"block","children":[{"_type":"span","text":"Übergrößenträger"}]}]]}]}]

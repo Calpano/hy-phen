@@ -1,0 +1,11 @@
+= Changelog
+
+All notable changes to hy-phen.
+
+== Unreleased
+
+=== Added
+* `Hyphenator` says where words may be broken, or puts soft hyphens into text, with exceptions of your own.
+* German, American and British English, Dutch, French, Italian, Portuguese and Spanish, from the patterns of TeX.
+* Module `hy-phen-portable-text`: `HyphenateBlocks` does it with Portable Text.
+* All of it gives the same in JavaScript, compiled by J2CL.
