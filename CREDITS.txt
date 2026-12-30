@@ -34,8 +34,37 @@ Hyphenation patterns of TeX - https://github.com/hyphenation/tex-hyphen
     Portuguese       hyph-pt       BSD 3-Clause
         Copyright (C) 1987, 1994, 1996, 2015 Pedro J. de Rezende,
         1996, 2015 J. Joao Dias Almeida, 2024 Leonardo Araujo, Aline Benevides
+    Bulgarian        hyph-bg       permissive, own text
+        Copyright (C) 2000, 2004, 2017 Anton Zinoviev
+    Croatian         hyph-hr       permissive, own text, or LPPL 1 or later
+        Copyright (C) 1994, 1996, 2011, 2015 Igor Marinović
+    Danish           hyph-da       MIT, or LPPL 1.3 or later
+        Copyright (C) 1994 Frank Jensen
+    Estonian         hyph-et       MIT, or LPPL
+        Copyright (C) 2004-2015 Enn Saar
+    Greek            hyph-el-monoton  MIT, or LPPL
+        Copyright (C) 2008-2011 Dimitrios Filippou
+    Irish            hyph-ga       MIT, or GPL 2 or later
+        Copyright (C) 2004-2015 Kevin P. Scannell
+    Lithuanian       hyph-lt       MIT
+        Copyright (C) 1992 Sigitas Tolušis, Yannis Haralambous
+    Polish           hyph-pl       MIT
+        Copyright (C) 1987-1995 Hanna Kołodziejska, Bogusław Jackowski,
+        Marek Ryćko
+    Slovak           hyph-sk       MIT
+        Copyright (C) 1992 Jana Chlebíková
+    Slovenian        hyph-sl       MIT, or LPPL 1 or later
+        Copyright (C) 1990 Matjaž Vrečko
 
-The files themselves are in hy-phen/src/test/resources/patterns, unchanged.
+Czechoslovak hyphenation patterns - https://github.com/ondrejsojka/cshyphen
+    Copyright (c) 2019 Sojka; by Petr Sojka and Ondrej Sojka
+    License: MIT
+    Used for: Czech, from csskhyphen.pat, converted by tools/gen-patterns.py.
+    Its authors made the patterns with word lists of which some have the license
+    CC BY-NC-SA 3.0. These lists are not contained here.
+
+The files themselves are in hy-phen/src/test/resources/patterns, unchanged; that of
+Czech has its license added.
 
 
 METHOD

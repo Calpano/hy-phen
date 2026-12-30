@@ -20,6 +20,29 @@ const SAMPLES = {
       + 'justificados apresentam espaçamentos irregulares, principalmente com palavras extraordinariamente compridas.',
   'es': 'La división de palabras mejora considerablemente la legibilidad de las columnas estrechas. Sin ella, los párrafos '
       + 'justificados presentan espacios irregulares, especialmente con palabras extraordinariamente largas.',
+  'bg': 'Сричкопренасянето прави тесните колони значително по-удобни за четене. Без него двустранно подравненият '
+      + 'текст изглежда неравномерен, особено когато съдържа необикновено дълги думи.',
+  'hr': 'Rastavljanje riječi znatno poboljšava čitljivost uskih stupaca. Bez njega obostrano poravnati tekst '
+      + 'izgleda neujednačeno, osobito kada sadrži neuobičajeno dugačke riječi poput najneobičnijih stručnih '
+      + 'naziva.',
+  'cs': 'Dělení slov výrazně zlepšuje čitelnost úzkých sloupců. Bez něj vypadá text zarovnaný do bloku '
+      + 'nerovnoměrně, zejména když obsahuje neobyčejně dlouhá slova, například nejneobhospodařovávatelnější.',
+  'da': 'Orddeling gør smalle spalter betydeligt mere behagelige at læse. Uden den bliver mellemrummene '
+      + 'uregelmæssige, især når teksten indeholder sammensatte ord som arbejdsløshedsunderstøttelse.',
+  'et': 'Poolitamine muudab kitsad veerud märgatavalt loetavamaks. Ilma selleta jäävad sõnavahed ebaühtlaseks, '
+      + 'eriti kui tekstis on pikki liitsõnu nagu keskkonnakaitseministeerium.',
+  'el': 'Ο συλλαβισμός βελτιώνει σημαντικά την αναγνωσιμότητα των στενών στηλών. Χωρίς αυτόν, το στοιχισμένο '
+      + 'κείμενο παρουσιάζει ακανόνιστα διαστήματα, ιδιαίτερα όταν περιέχει ασυνήθιστα μεγάλες λέξεις.',
+  'ga': 'Is féidir focail fhada a roinnt ag deireadh na líne. Is gnách go mbíonn an téacs níos inléite dá bharr, '
+      + 'go háirithe i gcolúin chaola ina bhfuil téarmaí idirnáisiúnta agus eolaíochta.',
+  'lt': 'Žodžių kėlimas gerokai pagerina siaurų skilčių skaitomumą. Be jo abipusiai lygiuotas tekstas atrodo '
+      + 'netolygus, ypač kai jame yra neįprastai ilgų žodžių, pavyzdžiui, nebeprisikiškiakopūsteliaujantiesiems.',
+  'pl': 'Dzielenie wyrazów znacznie poprawia czytelność wąskich kolumn. Bez niego wyjustowany tekst wygląda '
+      + 'nierównomiernie, zwłaszcza gdy zawiera wyjątkowo długie słowa, na przykład najniebezpieczniejszych.',
+  'sk': 'Delenie slov výrazne zlepšuje čitateľnosť úzkych stĺpcov. Bez neho vyzerá text zarovnaný do bloku '
+      + 'nerovnomerne, najmä keď obsahuje neobyčajne dlhé slová, napríklad najneobhospodarovateľnejší.',
+  'sl': 'Deljenje besed občutno izboljša berljivost ozkih stolpcev. Brez njega je obojestransko poravnano besedilo '
+      + 'videti neenakomerno, zlasti kadar vsebuje nenavadno dolge besede in strokovne izraze.',
 };
 
 const SOFT_HYPHEN = '\u00ad';

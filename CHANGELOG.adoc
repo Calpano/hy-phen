@@ -2,9 +2,10 @@
 
 All notable changes to hy-phen.
 
-== Unreleased
+== 0.2.0 (2026-12-31)
 
 === Added
+* Bulgarian, Croatian, Czech, Danish, Estonian, Greek, Irish, Lithuanian, Polish, Slovak and Slovenian. So there are 18 of the 24 official languages of the EU.
 * A demo page, at https://calpano.github.io/hy-phen/[].
 
 == 0.1.0 (2026-12-30)

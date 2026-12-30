@@ -10,6 +10,7 @@ is, without unpacking. Patterns.java reads it and describes the format; the two 
 """
 import re
 import sys
+import unicodedata
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -17,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / 'hy-phen/src/test/resources/patterns'
 TARGET = ROOT / 'hy-phen/src/main/java/com/calpano/hyphen'
+# Czech is from elsewhere, as the license of TeX's file is the GPL.
+CZECH = 'https://raw.githubusercontent.com/ondrejsojka/cshyphen/master/'
 URL = 'https://raw.githubusercontent.com/hyphenation/tex-hyphen/master/hyph-utf8/tex/generic/hyph-utf8/patterns/tex/'
 
 # file, class, name, letters that stay together at the start and the end of a word, copyright
@@ -38,12 +41,27 @@ LANGUAGES = [
     ('pt', 'Portuguese', 'Portuguese', 2, 3,
      '1987, 1994, 1996, 2015 Pedro J. de Rezende, 1996, 2015 J. Joao Dias Almeida, 2024 Leonardo Araujo, '
      'Aline Benevides. BSD 3-Clause License'),
+    ('bg', 'Bulgarian', 'Bulgarian', 2, 2,
+     '2000, 2004, 2017 Anton Zinoviev. Permissive license of its own, see licenses/hyph-bg.txt'),
+    ('hr', 'Croatian', 'Croatian', 2, 2,
+     '1994, 1996, 2011, 2015 Igor Marinovi\u0107. Permissive license of its own, see licenses/hyph-hr.txt'),
+    ('cs', 'Czech', 'Czech', 2, 3, '2019 Sojka. By Petr Sojka and Ondrej Sojka. MIT License'),
+    ('da', 'Danish', 'Danish', 2, 2, '1994 Frank Jensen. MIT License'),
+    ('et', 'Estonian', 'Estonian', 2, 3, '2004-2015 Enn Saar. MIT License'),
+    ('el-monoton', 'Greek', 'Modern Greek, with one kind of accent', 1, 1, '2008-2011 Dimitrios Filippou. MIT License'),
+    ('ga', 'Irish', 'Irish', 2, 3, '2004-2015 Kevin P. Scannell. MIT License'),
+    ('lt', 'Lithuanian', 'Lithuanian', 2, 2, '1992 Sigitas Tolu\u0161is, Yannis Haralambous. MIT License'),
+    ('pl', 'Polish', 'Polish', 2, 2,
+     '1987-1995 Hanna Ko\u0142odziejska, Bogus\u0142aw Jackowski, Marek Ry\u0107ko. MIT License'),
+    ('sk', 'Slovak', 'Slovak', 2, 3, '1992 Jana Chleb\u00edkov\u00e1. MIT License'),
+    ('sl', 'Slovenian', 'Slovenian', 2, 2, '1990 Matja\u017e Vre\u010dko. MIT License'),
 ]
 
 # The format. The same numbers are in Patterns.java.
 BASE = 92
 FIRST = 35           # '#', the digit 0
 SHORT_OUT = 86       # header of a node: outputs in one digit
+RARE = 45            # label of an edge: from this letter on, in two digits
 LEAF = 34            # target of an edge: outputs in one digit
 NEAR = LEAF + 1 + 5  # target of an edge: from here on, addresses in two digits
 FAR = BASE - 20      # and from here on, in three
@@ -54,6 +72,8 @@ PART = 1 << 15       # how long the string constants are; the class file allows 
 def read(tag):
     """Letters of each pattern and its numbers, one more than there are letters."""
     text = re.sub(r'%.*', '', (SOURCES / f'hyph-{tag}.tex').read_text('utf8'))
+    # Greek has some letters in two encodings, which NFC makes one, and three apostrophes.
+    text = re.sub('[\u2019\u02bc\u1fbd\u1fbf]', "'", unicodedata.normalize('NFC', text))
 
     def words(command):
         return [w for body in re.findall(r'\\' + command + r'\s*\{([^}]*)\}', text) for w in body.split()]
@@ -67,19 +87,19 @@ def read(tag):
             else:
                 letters += c
                 numbers.append(0)
-        assert max(numbers) < 8, word
+        assert max(numbers) < 10, word
         # One without numbers does nothing. A hyphen is never in a word here, it is between two.
         if any(numbers) and '-' not in letters:
             assert patterns.setdefault(letters, tuple(numbers)) == tuple(numbers), word
     # An exception is a pattern for the whole word that wins over all others.
     for word in words('hyphenation'):
         letters, numbers = '.', [0, 0]
-        for c in word:
+        for c in word.lower():
             if c == '-':
-                numbers[-1] = 9
+                numbers[-1] = 11
             else:
                 letters += c
-                numbers.append(8)
+                numbers.append(10)
         numbers[1] = numbers[-1] = 0
         letters, numbers = letters + '.', tuple(numbers + [0])
         if any(numbers):
@@ -126,7 +146,7 @@ def encode(patterns):
     # Frequent letters and outputs get small numbers.
     letters = Counter(c for _, edges in nodes for c, _ in edges)
     alphabet = ''.join(sorted(letters, key=lambda c: (-letters[c], c)))
-    assert 2 * len(alphabet) <= BASE, 'too many letters'
+    assert len(alphabet) <= RARE + BASE, 'too many letters'
     leaf = [not edges for _, edges in nodes]
     counts = Counter(nodes[n][0] for _, edges in nodes for _, n in edges if leaf[n])
     counts.update(out for i, (out, _) in enumerate(nodes) if out and not leaf[i])
@@ -164,7 +184,8 @@ def encode(patterns):
         # two letters may lead to the node that follows; only the last needs no address
         for k, (c, n) in enumerate(edges):
             last = k == len(edges) - 1
-            code.append(2 * alphabet.index(c) + last)
+            letter = alphabet.index(c)
+            code += [2 * letter + last] if letter < RARE else [2 * RARE + last, letter - RARE]
             if leaf[n]:
                 o = number[nodes[n][0]]
                 code += [o + 1] if o < LEAF else digits((LEAF + 1) * BASE + o - LEAF, 2)
@@ -217,22 +238,37 @@ def wrap(text, prefix, width=118):
     return '\n'.join(lines + [line])
 
 
+def fetch(url):
+    with urllib.request.urlopen(url) as response:
+        return response.read()
+
+
+def czech():
+    """The file of cshyphen, with its license, in the form of the others."""
+    notice = fetch(CZECH + 'LICENSE').decode('utf8').strip()
+    return ('% Patterns for Czech and Slovak: csskhyphen.pat of https://github.com/ondrejsojka/cshyphen\n'
+            '% The lines up to \\patterns, and the last one, were added by tools/gen-patterns.py of hy-phen.\n%\n'
+            + ''.join(f'% {line}'.rstrip() + '\n' for line in notice.split('\n'))
+            + '\\patterns{\n' + fetch(CZECH + 'csskhyphen.pat').decode('utf8').rstrip('\n') + '\n}\n').encode('utf8')
+
+
 def main():
     if '--download' in sys.argv:
         for tag, *_ in LANGUAGES:
-            with urllib.request.urlopen(f'{URL}hyph-{tag}.tex') as response:
-                (SOURCES / f'hyph-{tag}.tex').write_bytes(response.read())
+            (SOURCES / f'hyph-{tag}.tex').write_bytes(czech() if tag == 'cs' else fetch(f'{URL}hyph-{tag}.tex'))
     for tag, name, title, start, end, notice in LANGUAGES:
         patterns = read(tag)
         alphabet, code, outputs = encode(patterns)
         parts = [code[i:i + PART] for i in range(0, len(code), PART)]
+        source = ('csskhyphen.pat of the project cshyphen, https://github.com/ondrejsojka/cshyphen' if tag == 'cs'
+                  else f'hyph-{tag}.tex of the project tex-hyphen, https://github.com/hyphenation/tex-hyphen')
         body = ',\n            '.join(constant(p, 20) for p in parts)
         (TARGET / f'{name}.java').write_text(f'''package com.calpano.hyphen;
 
 /**
  * {title}. GENERATED by tools/gen-patterns.py, do not edit.
  *
-{wrap(f'<p>Converted from hyph-{tag}.tex of the project tex-hyphen, https://github.com/hyphenation/tex-hyphen. Copyright (c) {notice}.', ' *')}
+{wrap(f'<p>Converted from {source}. Copyright (c) {notice}.', ' *')}
  */
 public final class {name} {{
 

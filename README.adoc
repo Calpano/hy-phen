@@ -11,7 +11,11 @@ https://calpano.github.io/hy-phen/[Try the demo] in your browser.
 .Languages
 * German, in the spelling since 1996
 * English, American and British
-* Dutch, French, Italian, Portuguese, Spanish
+* Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, French, Greek (modern), Irish, Italian, Lithuanian, Polish, Portuguese, Slovak, Slovenian, Spanish
+
+.Official languages of the EU that are missing
+* Finnish, Hungarian, Latvian, Romanian and Swedish: TeX has patterns, but not under a licence that is as free as those here, or under none.
+* Maltese: TeX has no patterns.
 
 [[modules]]
 == Which Module Do I Need?
@@ -60,7 +64,7 @@ Then add the repository and the module to your project:
 <dependency>
   <groupId>com.calpano.hyphen</groupId>
   <artifactId>hy-phen</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ----
 
@@ -144,7 +148,7 @@ It reads these strings as they are: nothing is unpacked, so there is nothing to 
 |===
 
 The other languages have 1 to 49 kB.
-A script with only German has 190 kB, or 117 kB with gzip; one with all languages and Portable Text 396 kB, or 231 kB.
+A script with only German has 190 kB, or 117 kB with gzip; one with all languages and Portable Text 545 kB, or 315 kB.
 A German word takes about 1 µs, on the JVM and in Node.js, on a Mac of 2026.
 
 [[develop]]
@@ -177,7 +181,6 @@ The poms keep their `-SNAPSHOT` version.
 .To add a language
 . Look at the licence in its file in https://github.com/hyphenation/tex-hyphen[tex-hyphen]: each has its own, and some are not as free as those here.
 . Add it to `LANGUAGES` in `tools/gen-patterns.py`, to `Languages`, to the tests, to `CREDITS.txt` and to `licenses`.
-. An alphabet can have up to 46 letters.
 
 .Good to know
 J2CL's `Character.isLetter` knows only A to Z.
@@ -187,6 +190,6 @@ J2CL's `Character.isLetter` knows only A to Z.
 == Licence
 
 link:LICENSE[MIT].
-The patterns have licences of their own, all permissive: MIT, BSD for Portuguese, and a short one for American English.
+The patterns have licences of their own, all permissive: MIT, BSD for Portuguese, and short ones for American English, Bulgarian and Croatian.
 Whoever passes on hy-phen has to pass on their notices, also with a script made of it.
 They are in link:CREDITS.txt[] and link:licenses[], and in the jars under `META-INF`.

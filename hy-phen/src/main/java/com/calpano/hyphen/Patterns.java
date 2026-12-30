@@ -14,8 +14,8 @@ package com.calpano.hyphen;
  * <p>A node, of which the first is at 0, has
  * <ul>
  * <li>its output: 0 for none, up to {@link #SHORT_OUT} the number of an output plus one, or else two digits;
- * <li>its edges: twice the index of the letter in the alphabet, plus one for the last edge; then where it leads to: 0 to
- * the node after this one, up to {@link #LEAF} to a node that has only an output, below {@link #NEAR} the same in two
+ * <li>its edges: twice the index of the letter in the alphabet, plus one for the last edge, where {@link #RARE} stands for
+ * that number plus the next digit; then where it leads to: 0 to the node after this one, up to {@link #LEAF} to a node that has only an output, below {@link #NEAR} the same in two
  * digits, below {@link #FAR} to an address in two digits, else to one in three.
  * </ul>
  * An output has how many letters before the end of the match its numbers start, how many they are, and the numbers.
@@ -25,6 +25,7 @@ final class Patterns {
     private static final int BASE = 92;
     private static final char FIRST = '#';
     private static final int SHORT_OUT = 86;
+    private static final int RARE = 45;
     private static final int LEAF = 34;
     private static final int NEAR = LEAF + 1 + 5;
     private static final int FAR = BASE - 20;
@@ -69,7 +70,7 @@ final class Patterns {
         for (int i = start; i < letters.length && letters[i] >= 0; i++) {
             int at = node + (digit(node) > SHORT_OUT ? 2 : 1);
             int edge = digit(at++);
-            while (edge >> 1 != letters[i]) {
+            while ((edge >> 1 < RARE ? edge >> 1 : RARE + digit(at++)) != letters[i]) {
                 if ((edge & 1) == 1) {
                     return;
                 }

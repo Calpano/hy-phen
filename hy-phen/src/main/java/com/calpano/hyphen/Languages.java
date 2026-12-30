@@ -19,13 +19,24 @@ public final class Languages {
     public static Hyphenator hyphenator(String tag) {
         String[] parts = tag.trim().toLowerCase().replace('_', '-').split("-");
         return switch (parts[0]) {
+            case "bg" -> Bulgarian.hyphenator();
+            case "cs" -> Czech.hyphenator();
+            case "da" -> Danish.hyphenator();
             case "de" -> German.hyphenator();
+            case "el" -> Greek.hyphenator();
             case "en" -> british(parts) ? BritishEnglish.hyphenator() : AmericanEnglish.hyphenator();
             case "es" -> Spanish.hyphenator();
+            case "et" -> Estonian.hyphenator();
             case "fr" -> French.hyphenator();
+            case "ga" -> Irish.hyphenator();
+            case "hr" -> Croatian.hyphenator();
             case "it" -> Italian.hyphenator();
+            case "lt" -> Lithuanian.hyphenator();
             case "nl" -> Dutch.hyphenator();
+            case "pl" -> Polish.hyphenator();
             case "pt" -> Portuguese.hyphenator();
+            case "sk" -> Slovak.hyphenator();
+            case "sl" -> Slovenian.hyphenator();
             default -> null;
         };
     }

@@ -6,11 +6,13 @@ import static com.google.common.truth.Truth.assertWithMessage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -23,11 +25,14 @@ import org.junit.jupiter.params.provider.CsvSource;
 class PatternsTest {
 
     @ParameterizedTest
-    @CsvSource({"de-1996,de", "en-us,en", "en-gb,en-GB", "fr,fr", "es,es", "it,it", "nl,nl", "pt,pt"})
+    @CsvSource({"de-1996,de", "en-us,en", "en-gb,en-GB", "fr,fr", "es,es", "it,it", "nl,nl", "pt,pt",
+            "bg,bg", "cs,cs", "da,da", "et,et", "el-monoton,el", "ga,ga", "hr,hr", "lt,lt", "pl,pl", "sk,sk", "sl,sl"})
     void givesTheSameAsTexsFiles(String file, String tag) throws IOException {
         String tex;
         try (InputStream in = PatternsTest.class.getResourceAsStream("/patterns/hyph-" + file + ".tex")) {
             tex = new String(in.readAllBytes(), StandardCharsets.UTF_8).replaceAll("%.*", "");
+            // Greek has letters in two encodings, and several apostrophes.
+            tex = Normalizer.normalize(tex, Normalizer.Form.NFC).replaceAll("[\u2019\u02bc\u1fbd\u1fbf]", "'");
         }
         Map<String, int[]> patterns = new HashMap<>();
         for (String pattern : words(tex, "patterns")) {
@@ -44,7 +49,7 @@ class PatternsTest {
             patterns.put(letters, numbers);
         }
         Map<String, int[]> exceptions = new HashMap<>();
-        for (String word : words(tex, "hyphenation")) {
+        for (String word : words(tex.toLowerCase(Locale.ROOT), "hyphenation")) {
             List<Integer> points = new ArrayList<>();
             for (int i = 0; i < word.length(); i++) {
                 if (word.charAt(i) == '-') {

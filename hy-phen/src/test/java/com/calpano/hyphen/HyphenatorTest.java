@@ -31,6 +31,18 @@ class HyphenatorTest {
         "it,dell'università,del|l'u|ni|ver|si|tà",
         "nl,lettergrepen,let|ter|gre|pen",
         "pt,computador,com|pu|ta|dor",
+        "bg,библиотека,биб|ли|о|те|ка",
+        "cs,počítač,po|čí|tač",
+        "da,undervisning,un|der|vis|ning",
+        "el,βιβλιοθήκη,βι|βλιο|θή|κη",
+        "el,ΕΛΛΗΝΙΚΆ,ΕΛ|ΛΗ|ΝΙ|ΚΆ",
+        "et,raamatukogu,raa|ma|tu|kogu",
+        "ga,ollscoil,oll|scoil",
+        "hr,računalo,ra|ču|na|lo",
+        "lt,kompiuteris,kom|piu|te|ris",
+        "pl,szczęście,szczę|ście",
+        "sk,počítač,po|čí|tač",
+        "sl,računalnik,ra|ču|nal|nik",
     })
     void knowsLanguages(String tag, String word, String expected) {
         assertThat(Languages.hyphenator(tag).hyphenate(word, "|")).isEqualTo(expected);
@@ -91,7 +103,8 @@ class HyphenatorTest {
     @Test
     void neverSplitsACharacter() {
         String decomposed = "U\u0308bergro\u0308\u00dfentra\u0308ger e\u0301e\u0301e\u0301e\u0301 \ud835\udc00\ud835\udc00\ud835\udc00";
-        for (String tag : new String[] {"de", "en", "en-GB", "fr", "es", "it", "nl", "pt"}) {
+        for (String tag : new String[] {"de", "en", "en-GB", "fr", "es", "it", "nl", "pt",
+                "bg", "cs", "da", "et", "el", "ga", "hr", "lt", "pl", "sk", "sl"}) {
             for (int point : Languages.hyphenator(tag).withMinimum(1, 1).textPoints(decomposed)) {
                 char c = decomposed.charAt(point);
                 assertThat(c >= '\u0300' && c <= '\u036f' || Character.isLowSurrogate(c)).isFalse();

@@ -12,7 +12,7 @@ public final class Portuguese {
     private static final Hyphenator HYPHENATOR = new Hyphenator(new Patterns(
             "iaoe\u00edu\u00e9\u00e3\u00e1\u00ea\u00e2\u00f3\u00far\u00f4\u00f5lnm.stdhbczfgpvw\u00e7jkqx",
             "#M#P#S#V#Z#_#b#e#j#m#p#s#w#{#~$&$)$-$1$5$<%$$$$$$$&%%$%&&$#%&$$%$%&&$#'$$%%$'#$%%%$$%%%&$$'&%$$&$%&%"
-                    + "%$&%&''%$%(($%##$+*+++,+++",
+                    + "%$&%&''%$%(($%##$+*---.---",
             "##T4%S3'TQ)Sj+U_-M8/N<;N<=QGCP)ELpGLQIU@KQhMR7ONBSM\\WLQYM\\[Nl]PY_RdaS+cLQeOFgOdiQ/kLQV###$%$)$+$-$/$"
                     + "1$3$5$7$9$;$='?$A$C'Q'U&WN?(#$$##H##&3##$%$'$)$+$-$/$1$3$5$7$9$;$?$B$##$%$'$)$+$/$1$3$5$7$9$;$?$A$Q'"
                     + ".#$$%#%&'&)&+%-&/%1%3%5%7%$##E$c/=MYX##J)##$%$'$)$+$-M5/$1$3$5$7$9$;$='?$A$D'#&##>##P##b##&##>##*##J"
